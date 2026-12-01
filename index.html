@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10172b" />
+  <title>Trip Registration | Start Your Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --navy: #10172b;
+      --muted: #aab4c8;
+      --white: #f8faff;
+      --mint: #8ff0d0;
+      --blue: #8ea8ff;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(87, 126, 255, .22), transparent 32%),
+        radial-gradient(circle at 85% 80%, rgba(64, 222, 177, .16), transparent 30%),
+        linear-gradient(135deg, #0b1020 0%, #151f39 55%, #10172b 100%);
+      overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 330px; height: 330px;
+      border-radius: 50%;
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 10s ease-in-out infinite;
+    }
+    body::before { top: -150px; right: -100px; background: rgba(115, 145, 255, .10); }
+    body::after { bottom: -180px; left: -100px; background: rgba(90, 235, 190, .09); animation-delay: -4s; }
+    @keyframes float { 50% { transform: translate(18px, 24px) scale(1.08); } }
+    .page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 30px 0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: .3px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 14px; color: #0d1c2a; font-size: 21px;
+      background: linear-gradient(135deg, var(--mint), #a8c4ff);
+      box-shadow: 0 8px 28px rgba(115, 221, 198, .22);
+    }
+    .top-label { color: var(--muted); font-size: 13px; letter-spacing: 1.7px; text-transform: uppercase; }
+    main {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto;
+      padding: 42px 0 76px;
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 14px; border: 1px solid rgba(173, 195, 255, .22);
+      border-radius: 999px; background: rgba(255,255,255,.055);
+      color: #c7d3ef; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase;
+    }
+    .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    h1 {
+      margin: 25px 0 18px; max-width: 650px;
+      font: 800 clamp(42px, 6vw, 72px)/1.06 Manrope, sans-serif;
+      letter-spacing: -3px;
+    }
+    h1 em { color: var(--mint); font-style: normal; }
+    .intro { max-width: 520px; color: var(--muted); font-size: 17px; line-height: 1.8; margin: 0 0 34px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      min-width: 174px; padding: 16px 23px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+      text-decoration: none; font-weight: 700; font-size: 15px;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .btn:hover { transform: translateY(-4px); }
+    .btn-primary { color: #10222a; background: linear-gradient(110deg, #9af2d6, #a8c4ff); box-shadow: 0 12px 30px rgba(111, 223, 195, .2); }
+    .btn-primary:hover { box-shadow: 0 16px 38px rgba(111, 223, 195, .32); }
+    .btn-secondary { color: #eef3ff; border: 1px solid rgba(190, 204, 239, .28); background: rgba(255,255,255,.07); backdrop-filter: blur(12px); }
+    .btn-secondary:hover { background: rgba(255,255,255,.13); }
+    .visual { min-height: 440px; position: relative; display: grid; place-items: center; }
+    .image-card {
+      width: min(100%, 440px); height: 430px; position: relative; overflow: hidden;
+      border-radius: 30px; border: 1px solid rgba(255,255,255,.2);
+      background:
+        linear-gradient(180deg, rgba(12,20,38,.03) 25%, rgba(12,20,38,.72) 100%),
+        url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=85") center/cover;
+      box-shadow: 0 28px 90px rgba(0,0,0,.38);
+      transform: rotate(2deg);
+    }
+    .image-card::before {
+      content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.28);
+      border-radius: 22px; pointer-events: none;
+    }
+    .photo-caption { position: absolute; left: 34px; right: 34px; bottom: 32px; }
+    .photo-caption small { color: #d6e8ef; letter-spacing: 2px; text-transform: uppercase; font-size: 10px; }
+    .photo-caption h2 { font: 700 27px/1.2 Manrope, sans-serif; margin: 9px 0 0; }
+    .floating-note {
+      position: absolute; left: -18px; top: 54px; padding: 15px 18px;
+      border-radius: 16px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(18px);
+      box-shadow: 0 15px 40px rgba(0,0,0,.2); color: #edf7ff;
+      animation: bob 5s ease-in-out infinite;
+    }
+    .floating-note strong { display: block; font: 700 18px Manrope, sans-serif; }
+    .floating-note span { display: block; color: #c1cde0; font-size: 11px; margin-top: 4px; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+    footer {
+      width: min(1120px, calc(100% - 48px)); margin: 0 auto;
+      padding: 20px 0 28px; border-top: 1px solid rgba(255,255,255,.1);
+      color: #8491aa; font-size: 12px; display: flex; justify-content: space-between; gap: 16px;
+    }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; gap: 38px; padding-top: 35px; }
+      .visual { min-height: 370px; }
+      .image-card { height: 360px; }
+      .floating-note { left: 0; }
+      h1 { letter-spacing: -2px; }
+    }
+    @media (max-width: 480px) {
+      header, main, footer { width: min(100% - 32px, 1120px); }
+      header { padding: 22px 0; }
+      .top-label { display: none; }
+      main { padding: 30px 0 52px; }
+      .intro { font-size: 15px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .visual { min-height: 320px; }
+      .image-card { height: 315px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><div class="brand-mark">✦</div><span>TRIP<span style="color:var(--mint)">MATE</span></span></div>
+      <div class="top-label">Your next adventure starts here</div>
+    </header>
+
+    <main>
+      <section>
+        <div class="eyebrow"><span></span> Explore · Experience · Enjoy</div>
+        <h1>Let the journey <em>begin.</em></h1>
+        <p class="intro">A new destination, unforgettable memories, and stories waiting to be made. Register for your trip in just a few simple steps.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="reg.html">Register for Trip <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="admin.html">Admin Login <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+       <section class="visual" aria-label="Travel destination">
+        <!-- <div class="floating-note"><strong>Adventure awaits</strong><span>Make memories that last</span></div> -->
+        <div class="image-card">
+          <div class="photo-caption"><small>Find your somewhere</small><h2>Collect moments.<br>Not just miles.</h2></div>
+        </div> 
+      </section> 
+    </main>
+
+    <footer><span>© 2026 TripMate. All rights reserved.</span><span>Made for your next great adventure.</span></footer>
+  </div>
+</body>
+</html>

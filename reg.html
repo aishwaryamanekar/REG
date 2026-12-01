@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d1d" />
+  <title>Join the Community | Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d1d;
+      --glass: rgba(255,255,255,.075);
+      --line: rgba(255,255,255,.16);
+      --muted: #a8b0c8;
+      --text: #f6f7ff;
+      --accent: #9d8cff;
+      --cyan: #68e4df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--text);
+      font-family: "DM Sans", sans-serif; background:
+        radial-gradient(ellipse at 15% 15%, rgba(105,91,255,.25), transparent 38%),
+        radial-gradient(ellipse at 85% 80%, rgba(31,203,197,.17), transparent 35%), var(--bg);
+      display: grid; place-items: center; padding: 42px 18px;
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(2px); pointer-events: none; z-index: 0; animation: float 9s ease-in-out infinite; }
+    .orb.one { width: 230px; height: 230px; top: 8%; right: 9%; background: radial-gradient(circle at 35% 35%, #b6a9ff88, #695bff08 70%); }
+    .orb.two { width: 180px; height: 180px; bottom: 5%; left: 5%; background: radial-gradient(circle at 35% 35%, #68e4df66, #68e4df05 70%); animation-delay: -4s; }
+    .page { width: min(100%, 1000px); display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; position: relative; z-index: 1; }
+    .intro { padding: 24px 10px 24px 4px; animation: slideIn .8s both; }
+    .badge { display: inline-flex; gap: 9px; align-items: center; padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0c; color: #d6d2ff; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    h1 { font: 700 clamp(38px, 5vw, 58px)/1.04 "Space Grotesk", sans-serif; letter-spacing: -.045em; margin: 24px 0 18px; }
+    h1 span { background: linear-gradient(100deg, #b9adff, #6ce7df); color: transparent; background-clip: text; }
+    .intro p { color: var(--muted); line-height: 1.75; max-width: 390px; font-size: 15px; }
+    .mini-card { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 16px; background: #ffffff0b; backdrop-filter: blur(14px); box-shadow: 0 12px 40px #0002; }
+    .mini-icon { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #9d8cff24; font-size: 18px; }
+    .mini-card strong { display: block; font-size: 13px; }
+    .mini-card small { color: var(--muted); font-size: 11px; }
+    .form-card { padding: clamp(24px, 4vw, 38px); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045)); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 25px 80px #0007, inset 0 1px 0 #ffffff20; animation: popIn .75s .12s both; }
+    .form-head { margin-bottom: 25px; }
+    .form-head .eyebrow { color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { font: 600 27px "Space Grotesk", sans-serif; margin: 8px 0 5px; }
+    .form-head p { color: var(--muted); margin: 0; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 14px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; color: #d9def0; margin: 0 0 8px 2px; font-weight: 600; }
+    .input-wrap { position: relative; }
+    .input-wrap .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: .65; font-size: 15px; pointer-events: none; }
+    input, textarea { width: 100%; border: 1px solid #ffffff20; outline: none; border-radius: 13px; background: rgba(7,11,28,.42); color: var(--text); padding: 14px 14px 14px 42px; font: 14px "DM Sans", sans-serif; transition: border .25s, box-shadow .25s, background .25s, transform .25s; }
+    textarea { min-height: 94px; resize: vertical; padding-top: 14px; }
+    textarea + .icon { top: 18px; transform: none; }
+    input::placeholder, textarea::placeholder { color: #7f89a5; }
+    input:focus, textarea:focus { border-color: #a99aff; background: rgba(7,11,28,.68); box-shadow: 0 0 0 4px #9d8cff20; transform: translateY(-1px); }
+    .hint { color: #8290ae; font-size: 10px; margin: 6px 0 0 2px; }
+    button { width: 100%; margin-top: 22px; border: 0; border-radius: 14px; padding: 15px 18px; color: #101329; background: linear-gradient(100deg, #b7aaff, #71e5df); font: 700 14px "DM Sans", sans-serif; cursor: pointer; box-shadow: 0 10px 28px #8e82ff35; transition: transform .2s, box-shadow .2s, filter .2s; }
+    button:hover { transform: translateY(-3px); box-shadow: 0 15px 34px #8e82ff55; filter: brightness(1.06); }
+    button:active { transform: translateY(0) scale(.99); }
+    button:disabled { cursor: wait; opacity: .7; transform: none; }
+    .privacy { color: #8791ac; text-align: center; font-size: 10px; margin: 14px 0 0; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 5; width: min(360px, calc(100% - 44px)); padding: 17px 19px; border: 1px solid var(--line); border-radius: 18px; background: rgba(19,25,49,.88); backdrop-filter: blur(20px); box-shadow: 0 18px 55px #0008; display: flex; gap: 12px; align-items: flex-start; opacity: 0; transform: translateY(25px) scale(.96); pointer-events: none; transition: .35s cubic-bezier(.2,.8,.2,1); }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
+    .toast .mark { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 10px; background: #68e4df20; color: var(--cyan); }
+    .toast.error .mark { background: #ff718520; color: #ff91a2; }
+    .toast strong { display: block; font-size: 13px; margin: 1px 0 4px; }
+    .toast span { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(25px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes float { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(18px,-22px,0); } }
+    @media (max-width: 760px) { .page { grid-template-columns: 1fr; max-width: 540px; gap: 16px; } .intro { padding: 0 5px; } h1 { margin: 17px 0 12px; } .intro p { margin-bottom: 0; } .mini-card { margin-top: 14px; } }
+    @media (max-width: 440px) { body { padding: 28px 13px; } .grid { grid-template-columns: 1fr; gap: 14px; } .field.full { grid-column: auto; } .form-card { border-radius: 22px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <main class="page">
+    <section class="intro">
+      <div class="badge"><i></i> Your next chapter starts here</div>
+      <h1>Be part of<br><span>something great.</span></h1>
+      <p>Join our community in just a few steps. Share a few details and let's get you registered.</p>
+      <div class="mini-card">
+        <div class="mini-icon">✦</div>
+        <div><strong>Quick & simple registration</strong><small>Your details, securely submitted</small></div>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <div class="form-head">
+        <div class="eyebrow">Registration form</div>
+        <h2>Create your profile</h2>
+        <p>Fill in your details below to get started.</p>
+      </div>
+      <form id="registrationForm">
+        <div class="grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <div class="input-wrap"><span class="icon">✧</span><input id="name" name="name" type="text" placeholder="your name" maxlength="100" autocomplete="name" required></div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <div class="input-wrap"><span class="icon">⌕</span><input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" inputmode="numeric" pattern="[0-9+\-\s()]{10,18}" maxlength="18" autocomplete="tel" required></div>
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <div class="input-wrap"><span class="icon">◷</span><input id="age" name="age" type="number" placeholder="Your age" min="1" max="120" required></div>
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <div class="input-wrap"><span class="icon">⌖</span><input id="address" name="address" type="text" placeholder="City, state" maxlength="250" autocomplete="street-address" required></div>
+          </div>
+        </div>
+        <button id="submitBtn" type="submit">Submit registration <span aria-hidden="true">→</span></button>
+        <p class="privacy">By submitting, you confirm that the details provided are correct.</p>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="mark" id="toastMark">✓</div>
+    <div><strong id="toastTitle">You're registered!</strong><span id="toastMessage">Your details have been saved.</span></div>
+  </div>
+
+  <!-- Supabase JavaScript client -->
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    // Replace these with your project's values from Supabase:
+    // Project Settings → API → Project URL and anon/public key.
+    const SUPABASE_URL = "https://qlibhzciyhxuriymfqzm.supabase.co/rest/v1/";
+    const SUPABASE_ANON_KEY = "sb_publishable_BjiHaJfDwoYyPGCZ_Asszg_1QuxzIbN";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const form = document.getElementById("registrationForm");
+    const button = document.getElementById("submitBtn");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(title, message, isError = false) {
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastMessage").textContent = message;
+      document.getElementById("toastMark").textContent = isError ? "!" : "✓";
+      toast.classList.toggle("error", isError);
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 4500);
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      if (SUPABASE_URL.includes("YOUR_PROJECT_ID") || SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
+        showToast("Setup required", "Add your Supabase Project URL and anon key in the JavaScript section.", true);
+        return;
+      }
+
+      const data = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        age: Number(document.getElementById("age").value)
+      };
+
+      if (!data.name || !data.phone || !data.address || !Number.isInteger(data.age) || data.age < 1 || data.age > 120) {
+        showToast("Check your details", "Please enter valid information in all fields.", true);
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting…";
+
+      try {
+        const { error } = await supabase.from("registrations").insert([data]);
+        if (error) throw error;
+
+        form.reset();
+        showToast("Registration successful!", "Your details have been saved. Welcome aboard!");
+      } catch (error) {
+        console.error("Supabase insert error:", error);
+        showToast("Could not submit", error.message || "Please check your Supabase setup and try again.", true);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Submit registration <span aria-hidden="true">→</span>';
+      }
+    });
+  </script>
+</body>
+</html>
